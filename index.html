@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5a42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maisons BF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Maisons, terrains et boutiques au Burkina</title>
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--tx:#12251d;--mu:#5a6b62;--ac:#0f5a42;--hd:#0c4733;--gd:#e3a008;--lat:#b8432a;--bd:#d9e2db;--wa:#128a43;--sh:0 1px 2px rgba(18,37,29,.06),0 6px 18px -8px rgba(18,37,29,.18);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1612;--card:#16211b;--tx:#e9f1ec;--mu:#93a79b;--ac:#3fbf8a;--hd:#0b2d21;--gd:#f0b429;--lat:#e0694d;--bd:#26362d;--wa:#1f9d56;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px -8px rgba(0,0,0,.6);color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+header{position:relative;background:var(--hd);color:#fff;padding:calc(26px + env(safe-area-inset-top,0px)) 16px 40px;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px);pointer-events:none}
+.fl{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#d4202b 50%,#0e8a4a 50%)}.fl::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);background:#f2c200;clip-path:polygon(50% 0,61.8% 35.5%,97.6% 35.5%,68.9% 57.5%,79.4% 92.7%,50% 71%,20.6% 92.7%,31.1% 57.5%,2.4% 35.5%,38.2% 35.5%)}
+header .w{position:relative;padding:0}
+h1{font-size:clamp(1.7rem,5.4vw,2.6rem);line-height:1.08;margin:0 0 10px;letter-spacing:-.025em;font-weight:800;max-width:18ch}
+header p{margin:0;opacity:.88;max-width:46ch;font-size:1.02rem}
+#inst{margin-top:16px;background:var(--gd);color:#1b1500;border:0;font-weight:700;border-radius:99px;padding:10px 18px}
+#ios{margin:12px 0 0;font-size:.9rem;opacity:.9}
+main{padding-top:18px}
+.chips{display:flex;gap:2px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;border-bottom:1px solid var(--bd);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;width:auto;background:none;border:0;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;margin-bottom:-1px;padding:7px 11px;font-size:.84rem;font-weight:600;color:var(--mu);white-space:nowrap}
+.chips.sub{border-bottom:0;margin-bottom:10px}
+.sub .chip{font-size:.78rem;padding:5px 10px;font-weight:500}
+.sub .chip[aria-selected=true]{background:none;font-weight:700}
+.chip[aria-selected=true]{color:var(--ac);border-bottom-color:var(--gd);background:var(--card)}
+.f{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:2px 0 18px}
+.f .q{grid-column:1/-1}
+@media(min-width:700px){.f{grid-template-columns:repeat(4,1fr)}.f .q{grid-column:auto}}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 12px;width:100%;min-width:0}
+input::placeholder{color:var(--mu)}
+button{cursor:pointer;width:auto}
+:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.cnt{color:var(--mu);margin:0 0 12px;font-size:.95rem;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-bottom:40px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;width:100%;display:block;color:inherit;box-shadow:var(--sh);transition:border-color .15s}
+@media(hover:hover){.c:hover{border-color:var(--ac)}}
+.im{position:relative;aspect-ratio:4/3;background:var(--bd)}
+.im img,.ph{width:100%;height:100%;object-fit:cover;display:block}
+.ph{display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:.95rem}
+.im .tag{position:absolute;left:10px;top:10px}
+.nb{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px}
+.cb{padding:14px 16px 16px}
+.tag{display:inline-block;background:var(--ac);color:#fff;font-size:.8rem;font-weight:700;padding:3px 11px;border-radius:99px}
+.tag.v{background:var(--gd);color:#1b1500}
+@media(prefers-color-scheme:dark){.tag:not(.v){color:#04140d}}
+.pr{font-weight:800;font-size:1.35rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.2}
+.pr small{font-size:.82rem;font-weight:600;color:var(--mu);letter-spacing:0}
+.ti{font-weight:600;margin:4px 0 6px;line-height:1.3}
+.mu{color:var(--mu);font-size:.92rem}
+.mt{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mu);font-size:.92rem}
+.mt span{display:inline-flex;align-items:center;gap:5px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.em{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--mu);border:1px dashed var(--bd);border-radius:16px}
+.ov{position:fixed;inset:0;background:rgba(6,16,11,.62);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.md{position:relative;background:var(--bg);width:100%;max-width:640px;max-height:94vh;max-height:94dvh;overflow:auto;border-radius:22px 22px 0 0;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:700px){.ov{align-items:center;padding:24px}.md{border-radius:22px}}
+.x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);border-color:transparent;color:#fff}
+.x .ic{width:20px;height:20px}
+.md .main{width:100%;aspect-ratio:4/3;max-height:380px;object-fit:cover;display:block;background:var(--bd)}
+.th{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0}
+.tb{flex:none;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;width:auto;line-height:0}
+.tb[aria-current=true]{border-color:var(--gd)}
+.th img{width:76px;height:58px;object-fit:cover;display:block}
+.mb{padding:16px 16px 8px}
+.mb h2{margin:8px 0 4px;font-size:1.4rem;line-height:1.2;letter-spacing:-.015em}
+.mb .pr{font-size:1.5rem;color:var(--ac);margin-bottom:6px}
+.mb p{margin:14px 0 0}
+.ct{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--bd);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center}
+.ct .mu{margin:0;flex:1}
+.wa{flex:1;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:12px}
+.ct button{padding:13px 18px}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd)}
+@media(prefers-reduced-motion:reduce){.md{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><i class="fl" aria-hidden="true"></i><div class="w">
+<h1>Maisons, terrains et boutiques au Burkina</h1>
+<p>Trouve un bien à louer ou à acheter, puis écris directement sur WhatsApp.</p>
+<button id="inst" hidden>Installer l’application</button>
+<p id="ios" hidden>Pour installer : touche Partager, puis « Sur l’écran d’accueil ».</p>
+</div></header>
+<main class="w" id="app"></main>
+<footer>Copyright saniss@2026</footer>
+<script id="biens-data" type="application/json">{"num":{},"biens":[]}</script>
+<script>
+/* Source des données : un fichier JSON {"num":{"Ville":"226XXXXXXXX"},"biens":[…]}.
+   Le site « superadmin » peut écrire biens.json à côté de index.html, ou bien
+   remplacer cette adresse par l’adresse de son propre export JSON (CORS autorisé). */
+const DATA_URL='biens.json';
+const T=['Maison à louer','Maison à vendre','Terrain à vendre','Boutique à louer','Boutique à vendre'];
+const $=s=>document.querySelector(s);
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a){if(x==='class')e.className=a[x];else if(x.startsWith('on'))e.addEventListener(x.slice(2),a[x]);else e.setAttribute(x,a[x])}e.append(...k.flat().filter(v=>v!=null&&v!==false));return e};
+const okUrl=u=>{try{return typeof u==='string'&&/^https?:$/.test(new URL(u,location.href).protocol)}catch(e){return false}};
+const louer=t=>/louer/.test(t);
+const fmt=b=>Number(b.prix).toLocaleString('fr-FR')+' FCFA'+(louer(b.type)?' / mois':'');
+const prix=b=>h('div',{class:'pr'},Number(b.prix).toLocaleString('fr-FR'),h('small',{},' FCFA'+(louer(b.type)?' / mois':'')));
+const tagOf=b=>h('span',{class:'tag'+(louer(b.type)?'':' v')},b.type);
+const ico=d=>{const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic');s.setAttribute('aria-hidden','true');p.setAttribute('d',d);s.append(p);return s};
+const PIN='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z';
+const BED='M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M7 12.5a1.5 1.5 0 1 0 0-.01';
+const X='M6 6l12 12M18 6L6 18';
+const meta=b=>h('div',{class:'mt'},
+  (b.quartier||b.ville)?h('span',{},ico(PIN),[b.quartier,b.ville].filter(Boolean).join(', ')):null,
+  b.chambres?h('span',{},ico(BED),b.chambres+' chambre'+(Number(b.chambres)>1?'s':'')):null);
+let D={num:{},biens:[]},F={ville:'',type:'',cat:'',kind:'',q:'',max:'',ch:''};
+const villes=()=>[...new Set([...Object.keys(D.num),...D.biens.map(b=>b.ville)])].filter(Boolean).sort();
+const CATS=[['','Tous'],['louer','À louer'],['vendre','À vendre']];
+const KINDS={'':['Maison','Terrain','Boutique'],louer:['Maison','Boutique'],vendre:['Maison','Terrain','Boutique']};
+const typeOk=b=>{const t=b.type||'';return(!F.cat||t.includes(F.cat))&&(!F.kind||t.startsWith(F.kind))};
+const visibles=()=>D.biens.filter(b=>!b.off);
+
+async function load(){
+  const embedded=document.getElementById('biens-data');
+  try{
+    if(embedded){
+      const raw=JSON.parse(embedded.textContent||'{}');
+      D={num:raw.num||{},biens:Array.isArray(raw.biens)?raw.biens:[]};
+    }else{
+      const r=await fetch(DATA_URL,{cache:'no-cache'});
+      if(!r.ok)throw 0;
+      D=await r.json();
+    }
+    try{localStorage.setItem('mb-data',JSON.stringify(D))}catch(e){}
+  }catch(e){
+    try{D=JSON.parse(localStorage.getItem('mb-data'))||D}catch(_){}
+  }
+  D.num=D.num||{};D.biens=Array.isArray(D.biens)?D.biens:[];
+  render();
+}
+
+function card(b){
+  const ps=(b.photos||[]).filter(okUrl),p=ps[0];
+  return h('button',{class:'c',onclick:()=>modal(b)},
+    h('div',{class:'im'},
+      p?h('img',{src:p,alt:b.titre,loading:'lazy'}):h('div',{class:'ph'},'Pas de photo'),
+      tagOf(b),
+      ps.length>1?h('span',{class:'nb'},ps.length+' photos'):null),
+    h('div',{class:'cb'},
+      prix(b),
+      h('div',{class:'ti'},b.titre),
+      meta(b)));
+}
+
+function renderList(){
+  const q=F.q.trim().toLowerCase();
+  const r=visibles().filter(b=>(!F.ville||b.ville===F.ville)&&typeOk(b)
+    &&(!q||(b.quartier||'').toLowerCase().includes(q))&&(!F.max||Number(b.prix)<=Number(F.max))
+    &&(!F.ch||Number(b.chambres||0)>=Number(F.ch)));
+  $('#cnt').textContent=r.length+(r.length>1?' biens':' bien');
+  $('#list').replaceChildren(...(r.length?r.map(card):[h('p',{class:'em'},visibles().length?'Aucun bien ne correspond. Élargis ta recherche.':'Les premiers biens arrivent bientôt.')]));
+}
+
+function modal(b){
+  const ps=(b.photos||[]).filter(okUrl);
+  const main=h('img',{class:'main',alt:b.titre,src:ps[0]||''});
+  const num=(D.num[b.ville]||'').replace(/\D/g,'');
+  const msg='Bonjour, je suis intéressé(e) par : '+b.titre+' ('+b.type+(b.quartier?', '+b.quartier:'')+', '+b.ville+') – '+fmt(b);
+  const key=e=>{if(e.key==='Escape')close()};
+  const close=()=>{ov.remove();document.body.style.overflow='';document.removeEventListener('keydown',key)};
+  const tbs=ps.map((u,i)=>h('button',{class:'tb','aria-label':'Photo '+(i+1),'aria-current':i?'false':'true',onclick:()=>{main.src=u;tbs.forEach(t=>t.setAttribute('aria-current',t===tbs[i]?'true':'false'))}},h('img',{src:u,alt:''})));
+  const ov=h('div',{class:'ov',role:'dialog','aria-modal':'true','aria-label':b.titre,onclick:e=>{if(e.target===ov)close()}},
+    h('div',{class:'md'},
+      h('button',{class:'x','aria-label':'Fermer',onclick:close},ico(X)),
+      ps.length?main:null,
+      ps.length>1?h('div',{class:'th'},tbs):null,
+      h('div',{class:'mb'},
+        tagOf(b),
+        h('h2',{},b.titre),
+        prix(b),
+        meta(b),
+        b.desc?h('p',{style:'white-space:pre-wrap'},b.desc):null),
+      h('div',{class:'ct'},
+        num?h('a',{class:'wa',href:'https://wa.me/'+num+'?text='+encodeURIComponent(msg),target:'_blank',rel:'noopener'},'Écrire sur WhatsApp'):h('p',{class:'mu'},'Le contact WhatsApp de cette ville arrive bientôt.'))));
+  document.body.style.overflow='hidden';
+  document.body.append(ov);
+  document.addEventListener('keydown',key);
+  ov.querySelector('button').focus();
+}
+
+function tabRow(items,cur,set,cls,label){
+  return h('div',{class:'chips'+(cls?' '+cls:''),role:'tablist','aria-label':label},items.map(([v,l])=>h('button',{class:'chip',role:'tab','aria-selected':String(cur===v),onclick:()=>{set(v);drawTabs();renderList()}},l)));
+}
+function drawTabs(){
+  if(F.kind&&!KINDS[F.cat].includes(F.kind))F.kind='';
+  $('#tabs').replaceChildren(
+    tabRow(CATS,F.cat,v=>{F.cat=v},'','Catégorie'),
+    tabRow(KINDS[F.cat].map(k=>[k,k+'s']),F.kind,v=>{F.kind=F.kind===v?'':v},'sub','Type de bien'));
+}
+function render(){
+  const sel=(k,ph,opts)=>h('select',{'aria-label':ph,onchange:e=>{F[k]=e.target.value;renderList()}},h('option',{value:''},ph),opts.map(o=>h('option',{value:o,...(F[k]===o?{selected:''}:{})},o)));
+  $('#app').replaceChildren(
+    h('div',{id:'tabs'}),
+    h('div',{class:'f'},
+      sel('ville','Toutes les villes',villes()),
+      h('input',{class:'q',placeholder:'Quartier','aria-label':'Quartier',value:F.q,oninput:e=>{F.q=e.target.value;renderList()}}),
+      h('input',{type:'number',min:'0',inputmode:'numeric',placeholder:'Budget max (FCFA)','aria-label':'Budget maximum en FCFA',value:F.max,oninput:e=>{F.max=e.target.value;renderList()}}),
+      h('select',{'aria-label':'Nombre de chambres',onchange:e=>{F.ch=e.target.value;renderList()}},h('option',{value:''},'Chambres'),['1','2','3','4'].map(n=>h('option',{value:n,...(F.ch===n?{selected:''}:{})},n+' et plus')))),
+    h('p',{class:'cnt',id:'cnt','aria-live':'polite'}),
+    h('div',{class:'g',id:'list'}));
+  drawTabs();
+  renderList();
+}
+
+/* Installation */
+let ev=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#inst').hidden=false});
+$('#inst').addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;$('#inst').hidden=true});
+window.addEventListener('appinstalled',()=>{$('#inst').hidden=true});
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#ios').hidden=false;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+load();
+</script>
+</body>
+</html>

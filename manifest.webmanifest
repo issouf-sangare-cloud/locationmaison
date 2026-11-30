@@ -1,0 +1,15 @@
+{
+  "name": "Maisons, terrains et boutiques au Burkina",
+  "short_name": "Maisons BF",
+  "description": "Trouve une maison, un terrain ou une boutique et contacte-nous sur WhatsApp.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f5a42",
+  "theme_color": "#0f5a42",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
