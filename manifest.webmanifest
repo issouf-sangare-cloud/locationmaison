@@ -1,15 +1,33 @@
 {
-  "name": "Maisons, terrains et boutiques au Burkina",
+  "id": "./",
+  "name": "Maisons BF – Immobilier au Burkina",
   "short_name": "Maisons BF",
-  "description": "Trouve une maison, un terrain ou une boutique et contacte-nous sur WhatsApp.",
-  "lang": "fr",
+  "description": "Maisons, terrains et boutiques à louer ou à vendre au Burkina Faso.",
+  "lang": "fr-BF",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f5a42",
+  "background_color": "#0e1612",
   "theme_color": "#0f5a42",
+  "orientation": "portrait",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

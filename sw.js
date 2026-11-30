@@ -1,17 +1,22 @@
-const V='mb-v1';
-const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))));self.clients.claim()});
-self.addEventListener('fetch',e=>{
-  const r=e.request;
-  if(r.method!=='GET')return;
-  const u=new URL(r.url);
-  if(u.origin!==location.origin)return;
-  const reseau=u.pathname.endsWith('biens.json')||r.mode==='navigate';
-  const garde=x=>{if(x.ok){const c=x.clone();caches.open(V).then(ca=>ca.put(r,c))}return x};
-  if(reseau){
-    e.respondWith(fetch(r).then(garde).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));
-  }else{
-    e.respondWith(caches.match(r).then(m=>m||fetch(r).then(garde)));
+const CACHE_NAME='maisons-bf-shell-v1';
+const CORE=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate',event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
+  if(req.mode==='navigate'){
+    event.respondWith(fetch(req).then(res=>{
+      const copy=res.clone();caches.open(CACHE_NAME).then(cache=>cache.put('./',copy));return res;
+    }).catch(()=>caches.match('./').then(cached=>cached||Response.error())));
+    return;
   }
+  event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{
+    if(res.ok){const copy=res.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy));}
+    return res;
+  })));
 });
