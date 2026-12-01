@@ -84,6 +84,7 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:18px 16px calc
 @media(prefers-reduced-motion:reduce){.md{animation:none}*{transition:none!important}}
 
 /* Invitation d'installation de l'application */
+.install-invite[hidden],.install-help[hidden]{display:none!important}
 .install-invite{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px auto 0;padding:14px 16px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:var(--sh)}
 .install-invite .ii-copy{min-width:0}.install-invite strong{display:block;font-size:15px}.install-invite small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
 #inst{border:0;border-radius:12px;padding:11px 15px;background:var(--ac);color:#fff;font-weight:700;white-space:nowrap;cursor:pointer}
@@ -290,9 +291,23 @@ function showInstallHelp(message){
   installHelp.hidden=false;
   installHelp.textContent=message;
 }
+const installInvite=document.getElementById('installInvite');
+const INSTALLED_KEY='maisonsbf_installed';
+function markInstalled(){
+  try{localStorage.setItem(INSTALLED_KEY,'1')}catch(e){}
+  installInvite.hidden=true;
+  installHelp.hidden=true;
+}
+let wasInstalled=false;
+try{wasInstalled=localStorage.getItem(INSTALLED_KEY)==='1'}catch(e){}
 if(isStandalone){
-  document.getElementById('installInvite').hidden=true;
+  markInstalled();
+}else if(wasInstalled){
+  installInvite.hidden=true;
 }else{
+  if(navigator.getInstalledRelatedApps){
+    navigator.getInstalledRelatedApps().then(apps=>{if(apps&&apps.length)markInstalled()}).catch(()=>{});
+  }
   window.addEventListener('beforeinstallprompt',e=>{
     e.preventDefault();installPrompt=e;
     installBtn.textContent='Installer maintenant';
@@ -303,7 +318,7 @@ if(isStandalone){
       const choice=await installPrompt.userChoice;
       installPrompt=null;
       if(choice&&choice.outcome==='accepted'){
-        showInstallHelp('Merci ! Maisons BF est en cours d’installation.');
+        markInstalled();
       }else{
         showInstallHelp('Installation annulée. Tu peux réessayer quand tu le souhaites.');
       }
@@ -315,10 +330,7 @@ if(isStandalone){
       showInstallHelp('Si le bouton d’installation automatique n’apparaît pas : ouvre le menu ⋮ de Chrome (ou le menu du navigateur), puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ». Le site doit être ouvert depuis son adresse HTTPS, pas depuis un fichier téléchargé.');
     }
   });
-  window.addEventListener('appinstalled',()=>{
-    document.getElementById('installInvite').hidden=true;
-    installHelp.hidden=true;
-  });
+  window.addEventListener('appinstalled',markInstalled);
 }
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker non installé :',err)));
